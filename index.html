@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saumya Gupta | Editorial Portfolio</title>
+    <style>
+        /* --- CSS VARIABLES: Terracotta & Beige Palette --- */
+        :root {
+            --bg-beige: #F2EBE1;
+            --bg-beige-light: #F9F6F0;
+            --text-dark: #2B2624;
+            --terracotta: #A84632;
+            --terracotta-dark: #813424;
+            --terracotta-light: #D98C7C;
+            --border-color: #D6C7B6;
+            
+            --font-serif: 'Cormorant Garamond', serif;
+            --font-sans: 'Inter', sans-serif;
+        }
+
+        /* --- RESET & BASE --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-beige);
+            color: var(--text-dark);
+            font-family: var(--font-serif);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400;1,600&family=Inter:wght@300;400;500&display=swap');
+
+        h1, h2, h3, h4, h5 {
+            font-weight: 400;
+            color: var(--text-dark);
+        }
+
+        h2 {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 1px solid var(--terracotta);
+            display: inline-block;
+            padding-bottom: 0.5rem;
+        }
+
+        p {
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .sans-text {
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--terracotta);
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            padding: 2rem 4vw;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+            z-index: 10;
+        }
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: color 0.3s ease;
+        }
+        nav a:hover {
+            color: var(--terracotta);
+        }
+
+        /* --- TYPOGRAPHIC HERO SECTION --- */
+        .hero {
+            padding: 8vw 4vw;
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            background: radial-gradient(circle at center, var(--bg-beige-light) 0%, var(--bg-beige) 100%);
+        }
+
+        .hero-text {
+            max-width: 1000px;
+        }
+
+        .hero-text .sans-text {
+            margin-bottom: 2rem;
+            display: block;
+        }
+
+        .hero h1 {
+            font-size: clamp(5rem, 12vw, 13rem);
+            line-height: 0.8;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            color: var(--terracotta);
+            letter-spacing: -0.02em;
+        }
+
+        .hero h1 span {
+            display: block;
+            color: var(--text-dark);
+            margin-left: 15%; /* Asymmetrical stagger */
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.5rem, 2.5vw, 2.5rem);
+            font-style: italic;
+            max-width: 600px;
+            margin: 0 auto;
+            color: var(--text-dark);
+        }
+
+        /* --- LAYOUT UTILITIES --- */
+        .section {
+            padding: 8vw 4vw;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6vw;
+        }
+
+        /* --- ABOUT SECTION --- */
+        .drop-cap::first-letter {
+            font-size: 5rem;
+            float: left;
+            margin-right: 0.15em;
+            line-height: 0.8;
+            color: var(--terracotta);
+            font-family: var(--font-serif);
+        }
+
+        .about-text {
+            column-count: 2;
+            column-gap: 4rem;
+            text-align: justify;
+        }
+
+        /* --- JOURNEY SECTION --- */
+        .journey-list {
+            list-style: none;
+            position: relative;
+            padding-left: 2.5rem;
+            max-width: 900px;
+        }
+        .journey-list::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 1px;
+            background-color: var(--terracotta);
+        }
+        .journey-item {
+            margin-bottom: 3.5rem;
+            position: relative;
+        }
+        .journey-item::before {
+            content: '';
+            position: absolute;
+            left: -2.85rem;
+            top: 0.5rem;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background-color: var(--bg-beige);
+            border: 2px solid var(--terracotta);
+        }
+        .journey-location {
+            font-family: var(--font-sans);
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: var(--terracotta);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .journey-desc {
+            font-size: 1.4rem;
+        }
+
+        /* --- INTERESTS & STRENGTHS --- */
+        .editorial-list {
+            list-style: none;
+            padding: 0;
+        }
+        .editorial-list li {
+            padding: 1.2rem 0;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .editorial-list li::before {
+            content: '❖';
+            color: var(--terracotta-light);
+            font-size: 0.8rem;
+        }
+
+        /* --- ASPIRATIONS (Quote Style) --- */
+        .aspirations {
+            background-color: var(--bg-beige-light);
+            text-align: center;
+            padding: 10vw 4vw;
+        }
+        .aspirations-quote {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            line-height: 1.2;
+            color: var(--terracotta-dark);
+            max-width: 900px;
+            margin: 0 auto;
+            font-style: italic;
+        }
+        .aspirations-sub {
+            margin-top: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- FUN FACTS --- */
+        .fun-facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .fact-card {
+            padding: 2.5rem 2rem;
+            border: 1px solid var(--border-color);
+            background: var(--bg-beige-light);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            text-align: center;
+        }
+        .fact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 8px 8px 0px var(--terracotta-light);
+            border-color: var(--terracotta);
+        }
+        .fact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* --- CONTACT SECTION --- */
+        .contact-section {
+            background-color: var(--terracotta);
+            color: var(--bg-beige-light);
+            text-align: center;
+            padding: 10vw 4vw;
+            border-bottom: none;
+        }
+        .contact-section h2 {
+            color: var(--bg-beige-light);
+            border-bottom-color: var(--bg-beige-light);
+            margin-bottom: 3rem;
+        }
+        .contact-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            align-items: center;
+        }
+        .contact-link {
+            font-size: clamp(1.8rem, 3vw, 3rem);
+            color: var(--bg-beige-light);
+            text-decoration: none;
+            font-style: italic;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .contact-link::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 1px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--bg-beige-light);
+            transform: scaleX(0);
+            transform-origin: bottom right;
+            transition: transform 0.4s cubic-bezier(0.86, 0, 0.07, 1);
+        }
+        .contact-link:hover {
+            color: var(--bg-beige);
+        }
+        .contact-link:hover::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 3vw;
+            text-align: center;
+            background-color: var(--text-dark);
+            color: var(--bg-beige);
+        }
+        .footer-logo {
+            font-size: 2rem;
+            color: var(--terracotta-light);
+            margin-bottom: 0.5rem;
+            font-style: italic;
+        }
+
+        /* --- ANIMATIONS --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 900px) {
+            .hero h1 span {
+                margin-left: 0;
+            }
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            .about-text {
+                column-count: 1;
+            }
+            nav ul {
+                display: none; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="logo">SG.</div>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#journey">Journey</a></li>
+            <li><a href="#aspirations">Aspirations</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+        <div class="hero-text reveal">
+            <span class="sans-text">Editorial Volume I.</span>
+            <h1>Saumya <span>Gupta</span></h1>
+            <p class="hero-subtitle">Architect by degree, curious soul by nature.</p>
+        </div>
+    </header>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="section reveal">
+        <h2>The Prologue</h2>
+        <div class="about-text">
+            <p class="drop-cap">Born and brought up in Jaipur—the Pink City—I grew up surrounded by architecture long before I knew it would become my profession. From the city's intricate facades and vibrant streets to its stories hidden in courtyards and old markets, I've always been fascinated by how spaces make people feel.</p>
+            <p>That curiosity eventually led me to Ahmedabad, where I pursued my Bachelor of Architecture at Nirma University. Over the years, I've worked on residential developments, mixed-use projects, and township planning, including an internship in the beautiful valley city of Dehradun. Along the way, I've also taken up freelance projects ranging from individual homes to café interiors—projects that allowed me to work closely with people and create spaces that felt uniquely theirs.</p>
+            <p>What architecture taught me wasn't just design. It taught me observation, empathy, problem-solving, and the ability to see beauty in details most people walk past. Today, as I begin my MBA journey at XIM Bhubaneswar, I'm excited to explore a wider world of ideas, people, and possibilities while carrying forward the creative lens that architecture has given me.</p>
+        </div>
+    </section>
+
+    <!-- JOURNEY SECTION -->
+    <section id="journey" class="section reveal">
+        <h2>Chronicles</h2>
+        <ul class="journey-list">
+            <li class="journey-item reveal">
+                <span class="journey-location">📍 Jaipur</span>
+                <div class="journey-desc">Where my love for architecture and aesthetics began.</div>
+            </li>
+            <li class="journey-item reveal">
+                <span class="journey-location">🎓 Ahmedabad</span>
+                <div class="journey-desc">Where I spent five years studying architecture, learning to think creatively and solve problems through design.</div>
+            </li>
+            <li class="journey-item reveal">
+                <span class="journey-location">🏔️ Dehradun</span>
+                <div class="journey-desc">Where I worked on township-scale projects and experienced one of the most beautiful landscapes I've ever seen.</div>
+            </li>
+            <li class="journey-item reveal">
+                <span class="journey-location">🏡 Freelance Projects</span>
+                <div class="journey-desc">From residences to cafés, each project taught me how personal and meaningful good design can be.</div>
+            </li>
+            <li class="journey-item reveal">
+                <span class="journey-location">📚 XIM Bhubaneswar</span>
+                <div class="journey-desc">My next chapter, where I'm exploring business, leadership, and new perspectives beyond the world of architecture.</div>
+            </li>
+        </ul>
+    </section>
+
+    <!-- INTERESTS & STRENGTHS SECTION -->
+    <section id="interests" class="section grid-2">
+        <div class="reveal">
+            <h2>Interests</h2>
+            <ul class="editorial-list">
+                <li>Architecture, design, and aesthetics</li>
+                <li>Understanding how spaces influence human experiences</li>
+                <li>Travel and discovering new places</li>
+                <li>Street photography & visual storytelling</li>
+                <li>Urban sketching and painting</li>
+                <li>Geopolitics and world affairs</li>
+                <li>Mountains, nature, and slow travel</li>
+                <li>Luxury, hospitality, and lifestyle experiences</li>
+                <li>Trying new cuisines—especially oriental food</li>
+                <li>Thoughtful design in everyday objects</li>
+            </ul>
+        </div>
+        <div class="reveal">
+            <h2>Strengths</h2>
+            <ul class="editorial-list">
+                <li>Creative thinking</li>
+                <li>Adaptability</li>
+                <li>Visual problem-solving</li>
+                <li>Strong communication</li>
+                <li>Attention to detail</li>
+                <li>Curiosity and willingness to learn</li>
+                <li>Empathy-driven approach to challenges</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- FUN FACTS SECTION -->
+    <section class="section reveal">
+        <h2>Ephemera & Facts</h2>
+        <div class="fun-facts-grid">
+            <div class="fact-card reveal">
+                <div class="fact-icon">🌸</div>
+                <p>Born and raised in the Pink City.</p>
+            </div>
+            <div class="fact-card reveal">
+                <div class="fact-icon">🏔️</div>
+                <p>Mountains over beaches. Every single time.</p>
+            </div>
+            <div class="fact-card reveal">
+                <div class="fact-icon">✏️</div>
+                <p>I can spend hours sketching buildings and streets.</p>
+            </div>
+            <div class="fact-card reveal">
+                <div class="fact-icon">🥤</div>
+                <p>Diet Coke is my unofficial personality trait.</p>
+            </div>
+            <div class="fact-card reveal">
+                <div class="fact-icon">🎵</div>
+                <p>My playlists range from Taylor Swift to KK to classic Imran Hashmi songs.</p>
+            </div>
+            <div class="fact-card reveal">
+                <div class="fact-icon">📺</div>
+                <p>Schitt's Creek is my comfort show.</p>
+            </div>
+            <div class="fact-card reveal">
+                <div class="fact-icon">🖊️</div>
+                <p>Good stationery makes me irrationally happy.</p>
+            </div>
+            <div class="fact-card reveal">
+                <div class="fact-icon">☕</div>
+                <p>I'd pick a long conversation over chai anytime.</p>
+            </div>
+            <div class="fact-card reveal">
+                <div class="fact-icon">🤝</div>
+                <p>Somewhere between an introvert and an extrovert—an ambivert figuring things out.</p>
+            </div>
+            <div class="fact-card reveal">
+                <div class="fact-icon">✨</div>
+                <p>I genuinely believe great experiences are built through thoughtful details.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ASPIRATIONS SECTION -->
+    <section id="aspirations" class="section aspirations reveal">
+        <div class="aspirations-quote">
+            "I aspire to build a career where creativity and impact go hand in hand."
+        </div>
+        <p class="aspirations-sub">
+            Whether it's designing spaces, solving business problems, leading teams, or creating meaningful experiences, I want to be someone who approaches every challenge with curiosity, empathy, and a willingness to keep learning. <br><br>
+            For me, success isn't just about titles or achievements—it's about creating things that leave people, places, and experiences a little better than I found them.
+        </p>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="contact-section reveal">
+        <h2>Let's Connect</h2>
+        <div class="contact-wrapper">
+            <a href="mailto:saumya.gupta3.sg@gmail.com" class="contact-link">saumya.gupta3.sg@gmail.com</a>
+            <a href="https://www.linkedin.com/in/saumya-gupta3?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" rel="noopener noreferrer" class="contact-link">LinkedIn Profile</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-logo">SG.</div>
+        <p class="sans-text" style="color: var(--border-color); margin-bottom: 0;">© 2026 Editorial Portfolio. All rights reserved.</p>
+    </footer>
+
+    <!-- JAVASCRIPT FOR SCROLL ANIMATIONS -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const reveals = document.querySelectorAll(".reveal");
+
+            const revealOnScroll = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("active");
+                        observer.unobserve(entry.target); 
+                    }
+                });
+            }, {
+                threshold: 0.15,
+                rootMargin: "0px 0px -50px 0px"
+            });
+
+            reveals.forEach(reveal => {
+                revealOnScroll.observe(reveal);
+            });
+        });
+    </script>
+</body>
+</html>
